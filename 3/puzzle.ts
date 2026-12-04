@@ -60,5 +60,48 @@ export function findSymmetricalSquares(input: string){
 }
 
 export function findRotatedSquares(input: string){
-    
+    const inputArray = readAndParseInput(input);
+
+    const matrix = breakIntoMatrix(inputArray);
+
+    let squareCount = 0;
+    const treePositions : string[] = [];
+
+    for(const [i, value] of matrix.entries()){
+        for(const [j, value] of matrix[i].entries()){
+            if(value === 1){
+                console.log('{')
+                console.log("Edge found: ", i, j)
+                for(const [ni, valuen1] of matrix.slice(i).entries()){
+                    for(const [nj, valuenj] of valuen1.slice(j).entries()){
+                        if(valuenj === 1 && !(i + ni === i && j + nj === j)){
+                            console.log('Check for: ', i + ni, j + nj)
+                            const p1 = matrix?.[i + ni + nj]?.[j + nj - ni] || 0;
+                            const p2 = matrix?.[i + nj]?.[j - ni] || 0;
+                            console.log("p1: ", i + ni + nj, j + nj - ni)
+                            console.log("p2: ", i + nj,j - ni);
+                            let str = ''
+                            const arr = [ 
+                                    `i: ${i}, j: ${j}`,
+                                    `i: ${i + ni}, j: ${j + nj}`,
+                                    `i: ${i + ni + nj}, j: ${j + nj - ni}`,
+                                    `i: ${i + nj}, j: ${j - ni}`
+                                ].sort().forEach((el) => str += el)
+                            if(p1 && p2 && !treePositions.find((el) => str === el)){
+                                console.log("Tree postion:", i, j);
+                                squareCount++                               
+                                treePositions.push(str);
+                                
+                            }
+                        }
+                    }
+                }
+                console.log('}')
+            }
+        }
+    }
+
+    console.log("Number of squares: ", squareCount, treePositions);
+
+    return squareCount;
 }
